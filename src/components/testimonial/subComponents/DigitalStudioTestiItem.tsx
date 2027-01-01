@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { TestimonialDt } from "@/types/custom-dt";
 
 const TestimonialItem = ({ item }: { item: TestimonialDt }) => {
@@ -7,7 +8,9 @@ const TestimonialItem = ({ item }: { item: TestimonialDt }) => {
                 <span className="ca-testimonial-reviewed d-block">
                     {item.platform}
                 </span>
-                <span className="d-block mb-30" aria-hidden="true">Crescita Software</span>
+                {item.platformLogo
+                    ? <Image width={163} height={31} className="mb-30" src={item.platformLogo} alt={`${item.platform} logo`} />
+                    : <span className="d-block mb-30" aria-hidden="true">Crescita Software</span>}
 
                 <p className="ca-testimonial-comment mb-30">
                     “ {item.comment} ”

@@ -20,6 +20,11 @@ import { Comments } from "./collections/Comments";
 import { PageSeo } from "./collections/PageSeo";
 import { CareerPage } from "./globals/CareerPage";
 import { AboutPage } from "./globals/AboutPage";
+import { DigitalStudioPage } from "./globals/DigitalStudioPage";
+import { SiteSettings } from "./globals/SiteSettings";
+import { PortfolioItems } from "./collections/PortfolioItems";
+import { TeamMembers } from "./collections/TeamMembers";
+import { Testimonials } from "./collections/Testimonials";
 import { resources } from "./access/resources";
 import { collectionAccess, globalAccess } from "./access/collectionAccess";
 const filename = fileURLToPath(import.meta.url);
@@ -40,11 +45,13 @@ const s3Config = {
 const collectionGroups: Record<string, string> = {
   posts: "Content", categories: "Content", authors: "Content", "blog-comments": "Content",
   "page-seo": "Pages", "faq-items": "Pages", jobs: "Recruitment", applications: "Recruitment",
+  "portfolio-items": "Content", "team-members": "Content", testimonials: "Content",
   plans: "Billing", media: "Media", users: "Settings", roles: "Settings",
 };
-const configuredCollections: CollectionConfig[] = [Posts, Categories, Authors, Comments, PageSeo, FaqItems, Jobs, Applications, Plans, Media, Users, Roles]
+const configuredCollections: CollectionConfig[] = [Posts, Categories, Authors, Comments, PortfolioItems, TeamMembers, Testimonials, PageSeo, FaqItems, Jobs, Applications, Plans, Media, Users, Roles]
   .map((collection) => ({ ...collection, admin: { ...collection.admin, group: collectionGroups[collection.slug] } }));
-const configuredGlobals: GlobalConfig[] = [AboutPage, CareerPage].map((global) => ({ ...global, admin: { ...global.admin, group: "Pages" } }));
+const configuredGlobals: GlobalConfig[] = [DigitalStudioPage, AboutPage, CareerPage, SiteSettings]
+  .map((global) => ({ ...global, admin: { ...global.admin, group: global.slug === "site-settings" ? "Settings" : "Pages" } }));
 const securedCollections = configuredCollections.map((collection) => {
   if (collection.slug === "users" || collection.slug === "roles") return collection;
   return {

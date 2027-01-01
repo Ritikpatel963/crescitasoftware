@@ -1,10 +1,12 @@
 import { getDigitalStudioFaq } from "@/lib/faq";
+import { getDigitalStudioPage } from "@/lib/digitalStudio";
 import SmartLink from "../common/SmartLink";
 import { ArrowIconFour } from "@/svg";
 import DigitalStudioFaqAccordion from "./DigitalStudioFaqAccordion";
 
 const DigitalStudioFaqArea = async () => {
     const digitalStudioFaq = await getDigitalStudioFaq();
+    const page = await getDigitalStudioPage();
     return (
       <div className="ca-faq-area pt-135 pb-145">
             <div className="container">
@@ -16,19 +18,19 @@ const DigitalStudioFaqArea = async () => {
                             data-delay=".3"
                         >
                             <span className="ca-team-subtitle text-uppercase d-block mb-15">
-                                <span>[ </span>Our Faq<span> ]</span>
+                                <span>[ </span>{page.faqLabel}<span> ]</span>
                             </span>
-                            <h2 className="ca-section-title mb-15">Have Questions</h2>
+                            <h2 className="ca-section-title mb-15">{page.faqHeading}</h2>
                             <p className="tp-faq-dec text-white mb-35">
-                                Let us know how we can help.
+                                {page.faqText}
                             </p>
 
                             <SmartLink
-                                href="/contact-us"
+                                href={page.faqButtonLink}
                                 className="tp-btn tp-btn-xl tp-btn-grey tp-btn-switch-animation"
                             >
                                 <span className="d-flex align-items-center justify-content-center">
-                                    <span className="btn-text">Contact Me</span>
+                                    <span className="btn-text">{page.faqButtonText}</span>
 
                                     {[1, 2].map((i) => (
                                         <span key={i} className="btn-icon">
